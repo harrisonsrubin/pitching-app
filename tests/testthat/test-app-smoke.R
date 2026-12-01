@@ -24,7 +24,7 @@ test_that("manifest lists every package the app uses", {
   code <- unlist(lapply(files, readLines))
   used <- unique(c(unlist(regmatches(code, gregexpr("[A-Za-z][A-Za-z0-9.]*(?=::)", code, perl = TRUE))),
                    sub("library\\(([^)]+)\\)", "\\1", unlist(regmatches(code, gregexpr("library\\([^)]+\\)", code))))))
-  used <- setdiff(used, c("base", "stats", "utils", "tools", "graphics", "grDevices", "methods"))
+  used <- setdiff(used, c("base", "stats", "utils", "tools", "graphics", "grDevices", "grid", "methods"))
   m <- jsonlite::read_json(file.path(repo_root(), "app", "manifest.json"))
   expect_true(all(used %in% names(m$packages)), info = paste(setdiff(used, names(m$packages)), collapse = ", "))
   expect_true(file.exists(file.path(repo_root(), "app", m$metadata$entrypoint %||% "app.R")))

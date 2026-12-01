@@ -139,6 +139,12 @@ table.dataTable tbody tr:last-child td { border-top: 2px solid %4$s; }
 .pv-scorecard td { border-bottom: 1px solid %4$s; padding: 5px 12px; }
 .pv-scorecard tr td:first-child { font-weight: 600; }
 .alert { border-radius: 6px; }
+
+/* Share */
+.pv-share-btn { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); font-weight: 600; }
+.pv-share-btn:hover, .pv-share-btn:focus { background: #fff; color: %1$s; }
+.pv-share-preview { text-align: center; margin: 4px 0 14px; min-height: 120px; }
+.pv-share-preview img { max-width: 100%%; max-height: 62vh; border: 1px solid %4$s; border-radius: 6px; }
 ", INK, FIELD, DISPLAY_FONT, LINE, SLATE, PAPER)
 
 # Shared plotly styling

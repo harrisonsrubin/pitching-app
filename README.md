@@ -260,6 +260,7 @@ Pre-arbitration pitchers carry the largest surplus, and many pitched in Triple-A
 - **Stuff Map:** each pitcher's average movement for one pitch type (arm-side break, so hands compare), colored by his Stuff grade.
 - **Command & Tunneling:** descriptive only, no new grade. Shares of pitches in Statcast-style attack zones sized to each batter's zone (heart under 67% of the way to the edge, shadow 67–133%, chase 133–200%, waste beyond) next to the tested Location grade; for the selected pitcher, each pitch pair's gap 23.8 ft in front of the plate versus at the plate.
 - **Projection:** the Grades card shows the true talent bet, projected ERA and FIP, the luck gap and Step forward / Step back; the **Player Projections** page has the 1–5 season outlook (true-talent and season ranges, home-park ERA), component rates, how much the pitch model versus results moved the estimate, and the luck breakdown. A **League Projections** tab lists every projected pitcher's next-season numbers (role, innings, WAR, true talent, ERA, FIP, component rates, Step odds), sortable and filterable by basis, team and innings.
+- **Share:** a Share button in the navbar draws a 1080×1350 image card for the selected pitcher: **Grades + projection** (overall Stuff / Location / Pitching, each pitch's usage, velocity and three grades, next season's true talent, ERA, FIP, innings and WAR) or **Movement** (break plot with league ovals, season averages and arm angle, plus each pitch's Stuff grade). Pitches under 2% usage are left off. On a phone "Share image" opens the share sheet with the card and a link; elsewhere it downloads. Links carry the selection in the URL (`?level=MLB&season=2026&pitcher=676917&tab=movement`) and open the app on that pitcher and page; the address bar keeps the current selection, so it can be copied too. Cards are drawn in R (ggplot2 + ragg), not screenshots.
 - **Rolling:** each pitch type's Stuff / Location / Pitching grade from its last 100 pitches up to each game (from 50 pitches on), on the season grades' scale, plus rolling velocity.
 - Loads published outputs at startup; pitch-level display data loads per pitcher and season from the private store.
 - A level filter (MLB / Triple-A / both).
@@ -278,7 +279,7 @@ R/grades.R          20-80 grades, pitcher index, display files, Stuff Map / comm
 R/projection.R      true-talent projection: inputs, models, simulation, aging, luck gap
 R/scorecard.R       run accounting, park factors, Marcel, scorecard helpers
 R/pipeline.R        one level-season end to end, publishing, workflow helpers
-app/                Shiny app: app.R + R/ (base, data, sidebar, pages, projection, editor)
+app/                Shiny app: app.R + R/ (base, data, sidebar, pages, projection, editor, share)
 corrections/        pitch_corrections_{season}.csv
 reference/          parks.csv  contracts.csv  pitch_type_map.csv
 models/             small model files (anchors, reference tables)

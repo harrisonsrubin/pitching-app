@@ -24,7 +24,9 @@ ui <- page_navbar(
   nav_panel("Command & Tunneling", commandUI("command")),
   nav_panel("Rolling", rollingUI("rolling")),
   nav_panel("Pitch-Type Editor", editorUI("editor")),
-  nav_panel("Scorecard", scorecardUI("scorecard"))
+  nav_panel("Scorecard", scorecardUI("scorecard")),
+  nav_spacer(),
+  nav_item(shareButtonUI("share"))
 )
 
 # Wire the shared sidebar selection into every page
@@ -42,6 +44,8 @@ server <- function(input, output, session) {
   rollingServer("rolling", outputs, sel, display)
   editorServer("editor", cfg, sel, display, outputs)
   scorecardServer("scorecard", outputs)
+  shareServer("share", outputs, sel, display, reactive(input$main_nav))
+  deeplinkServer(input, session, sel, outputs)
 }
 
 shinyApp(ui, server)
